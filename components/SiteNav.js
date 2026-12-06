@@ -12,7 +12,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Dialog } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon, ChevronDownIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
-import { products } from '../lib/products';
+import { products, productHref } from '../lib/products';
 import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';
 import Magnetic from './Magnetic';
@@ -122,7 +122,7 @@ export default function SiteNav({ heroOnDark = false, themed = false }) {
                     {products.map((product) => (
                       <Link
                         key={product.slug}
-                        href={`/${product.slug}`}
+                        href={productHref(product)}
                         className="group/item flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-[color:var(--gn-bg2)]"
                       >
                         <span
@@ -197,7 +197,7 @@ export default function SiteNav({ heroOnDark = false, themed = false }) {
               {products.map((product) => (
                 <Link
                   key={product.slug}
-                  href={`/${product.slug}`}
+                  href={productHref(product)}
                   onClick={() => setMobileOpen(false)}
                   className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-[color:var(--gn-bg2)]"
                 >

@@ -8,7 +8,7 @@
 import Link from 'next/link';
 import BrandLogo from './BrandLogo';
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
-import { products, stealthProduct } from '../lib/products';
+import { products, stealthProduct, productHref } from '../lib/products';
 
 const quickLinks = [
   { name: 'Services', href: '/#services' },
@@ -60,7 +60,7 @@ export default function SiteFooter() {
             <ul className="space-y-3">
               {products.map((product) => (
                 <li key={product.slug}>
-                  <Link href={`/${product.slug}`} className="text-sm transition-colors hover:text-[#f2efe6]">
+                  <Link href={productHref(product)} className="text-sm transition-colors hover:text-[#f2efe6]">
                     {product.name}
                   </Link>
                 </li>
