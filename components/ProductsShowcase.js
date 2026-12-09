@@ -146,7 +146,7 @@ export default function ProductsShowcase() {
               <Pill href={product.url} external={isExternal(product.url)} primary>
                 {product.cta}
               </Pill>
-              <Pill href={`/${product.slug}`}>Learn more</Pill>
+              {!product.website && <Pill href={`/${product.slug}`}>Learn more</Pill>}
             </LedgerRow>
           ))}
           <LedgerRow

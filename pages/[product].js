@@ -3,9 +3,9 @@ import ProductPage from '../components/products/ProductPage';
 import { products, getProduct, productSlugs } from '../lib/products';
 
 /**
- * Dynamic product landing pages served at /valytica, /standup, /learn and
- * /field-companion.
- * Statically generated from the catalogue in lib/products.js; unknown slugs 404.
+ * Landing pages for the products in lib/products.js that have no website of their
+ * own (today /field-companion). The others redirect to their sites (next.config.js);
+ * unknown slugs 404.
  */
 export default function Product({ product }) {
   return (

@@ -5,8 +5,18 @@
  * in development. It can be extended later to customize the Next.js
  * build further (e.g. enabling image domains, environment variables).
  */
+const productWebsites = require('./lib/product-websites.json');
+
 const nextConfig = {
   reactStrictMode: true,
+  // Products with their own website have no page here: old links such as /valytica go there.
+  async redirects() {
+    return Object.entries(productWebsites).map(([slug, website]) => ({
+      source: `/${slug}`,
+      destination: website,
+      permanent: false,
+    }));
+  },
   webpack: (config, { dev, isServer }) => {
     if (dev) {
       // Fix for webpack hot-update 404 errors

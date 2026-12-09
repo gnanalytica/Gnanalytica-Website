@@ -11,7 +11,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import HaloCanvas from './HaloCanvas';
 import Magnetic from './Magnetic';
-import { products, stealthProduct } from '../lib/products';
+import { products, stealthProduct, productHref } from '../lib/products';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -108,7 +108,7 @@ export default function Hero() {
             {products.map((p) => (
               <a
                 key={p.slug}
-                href={`/${p.slug}`}
+                href={productHref(p)}
                 className="group flex items-center gap-2.5 rounded-xl border px-4 py-3 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--gn-accent)]"
                 style={{ borderColor: 'var(--gn-line)', backgroundColor: 'color-mix(in srgb, var(--gn-surface) 55%, transparent)' }}
               >
